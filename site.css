@@ -1,24 +1,41 @@
-/* Layout: one calm column, 68ch text, app-blue accent used only for links, marks and the lens icon. */
-:root {
-  --bg: #f6f7fa; --card: #ffffff; --ink: #14171f; --muted: #5a6272; --line: #dde1ea; --accent: #2b50e0; --accent-soft: #e2e8ff;
-  --display: "Manrope", "Segoe UI", system-ui, sans-serif; --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
-}
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #0e1014; --card: #181b21; --ink: #e6e8ee; --muted: #a3aab9; --line: #2b303b; --accent: #9db2ff; --accent-soft: #1d2a63; color-scheme: dark; } }
-:root[data-theme="dark"] { --bg: #0e1014; --card: #181b21; --ink: #e6e8ee; --muted: #a3aab9; --line: #2b303b; --accent: #9db2ff; --accent-soft: #1d2a63; color-scheme: dark; }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--body); }
-main, header.top, footer { max-width: 760px; margin: 0 auto; padding: 0 20px; }
-header.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 22px; padding-bottom: 22px; }
-.brand { display: flex; align-items: center; gap: 10px; font: 700 18px var(--display); color: var(--ink); text-decoration: none; }
-.brand svg { width: 34px; height: 34px; border-radius: 10px; }
-nav a, a { color: var(--accent); }
-a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-h1, h2, h3 { font-family: var(--display); text-wrap: balance; line-height: 1.2; margin: 0; }
-h1 { font-size: clamp(32px, 6vw, 46px); letter-spacing: -0.02em; }
-h2 { font-size: 24px; margin-top: 48px; margin-bottom: 14px; }
-h3 { font-size: 17px; }
-p { margin: 10px 0; max-width: 68ch; }
-.muted { color: var(--muted); }
-footer { padding-top: 40px; padding-bottom: 48px; color: var(--muted); font-size: 15px; border-top: 1px solid var(--line); margin-top: 56px; }
+/* NivoFind site: obsidian ground, one gold accent, Playfair for headings. Matches the app. */
+:root{--bg:#0a0a0b;--card:#131315;--ink:#f3efe6;--muted:#b3aea3;--line:#2a2824;--accent:#e3c27a;--soft:#211d14;color-scheme:dark;
+--display:"Playfair Display",Georgia,serif;--body:"Manrope","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--body)}
+main,header.top,footer{max-width:820px;margin:0 auto;padding-left:20px;padding-right:20px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:22px}
+.brand{display:flex;align-items:center;gap:10px;font:700 18px var(--body);color:var(--ink);text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:9px;display:block}
+nav{display:flex;gap:18px;font-size:15px}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1,h2{font-family:var(--display);font-weight:600;line-height:1.18;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,7vw,54px)}
+h2{font-size:clamp(25px,4.4vw,32px);margin:60px 0 16px}
+h3{font:700 17px/1.35 var(--body);margin:0}
+p{margin:12px 0;max-width:66ch}
+li{margin:6px 0;max-width:66ch}
+.muted,.lead{color:var(--muted)}
+.lead{font-size:19px;margin-top:16px}
+.hero{padding:34px 0 0}
+.status{color:var(--accent);font-weight:600;font-size:15px;margin-top:18px}
+.demo{margin:34px 0 0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.demo figcaption{color:var(--muted);font-size:14px;margin-top:12px}
+.query{border:1px solid var(--accent);border-radius:12px;padding:12px 16px;font-weight:600}
+.hit{padding:12px 4px;border-bottom:1px solid var(--line);font-size:16px}
+.hit:last-of-type{border-bottom:0}
+.hit span{display:block;color:var(--muted);font-size:14px}
+mark{background:var(--accent);color:#17120a;border-radius:3px;padding:0 3px}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:26px 32px;padding:0;margin:0;list-style:none}
+.features li{margin:0;border-top:1px solid var(--line);padding-top:14px}
+.features p{margin:5px 0 0;color:var(--muted);font-size:16px}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{font-weight:700;cursor:pointer}
+details p{color:var(--muted);margin-bottom:0}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px 20px;margin-top:22px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:11px 12px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+footer{padding-top:32px;padding-bottom:48px;color:var(--muted);font-size:15px;border-top:1px solid var(--line);margin-top:64px}
